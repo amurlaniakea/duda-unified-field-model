@@ -40,3 +40,13 @@ test("el README enlaza la captura y esta existe; README trilingüe con bloque Bi
   const pkg = JSON.parse(read("package.json"));
   assert.ok(readme.includes(`version = {${pkg.version}}`), "versión del BibTeX = package.json");
 });
+
+test("el DOI de Zenodo coincide en CITATION.cff, insignia y BibTeX del README", () => {
+  const cff = read("CITATION.cff");
+  const readme = read("README.md");
+  const doi = cff.match(/^doi: (10\.5281\/zenodo\.\d+)$/m)?.[1];
+  assert.ok(doi, "CITATION.cff tiene doi");
+  assert.match(cff, /^date-released: \d{4}-\d{2}-\d{2}$/m);
+  assert.ok(readme.includes(`https://zenodo.org/badge/DOI/${doi}.svg`), "insignia");
+  assert.ok(readme.includes(`doi     = {${doi}}`), "BibTeX");
+});

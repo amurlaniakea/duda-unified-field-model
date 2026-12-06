@@ -3,6 +3,8 @@ message: "If you use this software, please cite it using the metadata below."
 title: "duda-unified-field-model: interactive 2D Landau-de Gennes defect-core simulator"
 type: software
 version: 0.2.0
+date-released: 2026-12-06
+doi: 10.5281/zenodo.24892930
 authors:
   - family-names: "Sordo Martínez"
     given-names: "Pedro"

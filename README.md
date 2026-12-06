@@ -8,6 +8,7 @@
 
 [![Tests](https://github.com/amurlaniakea/duda-unified-field-model/actions/workflows/ci.yml/badge.svg)](https://github.com/amurlaniakea/duda-unified-field-model/actions/workflows/ci.yml)
 [![Pages](https://github.com/amurlaniakea/duda-unified-field-model/actions/workflows/pages.yml/badge.svg)](https://amurlaniakea.github.io/duda-unified-field-model/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24892930.svg)](https://doi.org/10.5281/zenodo.24892930)
 [![License: AGPL v3+](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 ![Languages](https://img.shields.io/badge/UI-ES%20%7C%20FR%20%7C%20EN-informational.svg)
@@ -166,7 +167,7 @@ python3 -m http.server 8000        # http://localhost:8000 (ES modules do not lo
 - J. M. Ball & A. Majumdar, Nematic liquid crystals: from Maier-Saupe to a continuum theory, *Mol. Cryst. Liq. Cryst.* **525**, 1–11 (2010). [doi:10.1080/15421401003795555](https://doi.org/10.1080/15421401003795555) — potencial de bulk derivado de Maier–Saupe / Maier–Saupe-derived bulk potential / potentiel de volume.
 
 ## Cómo citar · Comment citer · How to cite
-GitHub muestra el botón «Cite this repository» a partir de [`CITATION.cff`](CITATION.cff). Cada release se archiva en Zenodo y recibe un DOI. / Chaque release est archivée sur Zenodo et reçoit un DOI. / Each release is archived on Zenodo and receives a DOI.
+GitHub muestra el botón «Cite this repository» a partir de [`CITATION.cff`](CITATION.cff). Cada release se archiva en Zenodo y recibe un DOI. / Chaque release est archivée sur Zenodo et reçoit un DOI. / Each release is archived on Zenodo and receives a DOI. **v0.2.0: [10.5281/zenodo.24892930](https://doi.org/10.5281/zenodo.24892930)**
 
 ```bibtex
 @software{sordo_duda_unified_field_model_2026,
@@ -175,6 +176,7 @@ GitHub muestra el botón «Cite this repository» a partir de [`CITATION.cff`](C
   year    = {2026},
   version = {0.2.0},
   url     = {https://github.com/amurlaniakea/duda-unified-field-model},
+  doi     = {10.5281/zenodo.24892930},
   license = {AGPL-3.0-or-later}
 }
 ```
