@@ -53,8 +53,9 @@
         <span class="formula-chip">Q = S(r) [ cos(2qθ) &nbsp; sin(2qθ) ; sin(2qθ) &nbsp; -cos(2qθ) ]</span>
       </div>
       <p data-i18n="pedagogyBody">
-        En la teoría elástica clásica de director rígido (Frank), un defecto topológico de carga q genera una densidad de energía proporcional a 1/r² que diverge a infinito en r = 0. En el formalismo de Landau-de Gennes (LdG), el campo se describe mediante un tensor simétrico de traza nula Q: dentro de la longitud de coherencia ξ = √(L/|a|), la amplitud de orden S(r) se funde suavemente hacia S(0) = 0, manteniendo finita la densidad de energía elástica f_el en todo el espacio.
+        En la teoría elástica clásica de director rígido (Frank), un defecto topológico de carga q genera una densidad de energía proporcional a 1/r² que diverge a infinito en r = 0. En el formalismo de Landau-de Gennes (LdG), el campo se describe mediante un tensor simétrico de traza nula Q: dentro de la longitud de coherencia ξ = √(L/|a|), la amplitud de orden S(r) se funde suavemente hacia S = 0 en el núcleo (q = ±1/2), manteniendo finita la densidad de energía elástica f_el en todo el espacio.
       </p>
+      <p class="pedagogy-note" data-i18n="pedagogyNote">Nota: con q = ±1 el núcleo único es inestable y se parte en dos defectos ±1/2 (la energía de Frank crece como q², así que dos medias cargas cuestan menos que una entera); la posición final depende del contorno fijo y de la malla. El modelo 2×2 de traza nula es planar: no incluye biaxialidad ni el escape hacia la tercera dimensión de los defectos reales en 3D.</p>
     </section>
 
     <div class="workspace-grid">
@@ -136,7 +137,7 @@
             <strong id="metricXi" class="metric-value">1.000</strong>
           </div>
           <div class="metric-card">
-            <span class="metric-label" data-i18n="mSCore">Orden en el núcleo S(0)</span>
+            <span class="metric-label" data-i18n="mSCore">Orden mínimo S_min (núcleo)</span>
             <strong id="metricSCore" class="metric-value">0.000</strong>
           </div>
           <div class="metric-card">
@@ -144,14 +145,20 @@
             <strong id="metricSBulk" class="metric-value">0.707</strong>
           </div>
           <div class="metric-card">
-            <span class="metric-label" data-i18n="mFelCore">f_el en núcleo (finita)</span>
+            <span class="metric-label" data-i18n="mFelCore">f_el en el núcleo (finita)</span>
             <strong id="metricFelCore" class="metric-value">0.000</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="mCores">Núcleos detectados</span>
+            <strong id="metricCores" class="metric-value">0</strong>
+            <span id="metricCoresPos" class="metric-sub"></span>
           </div>
           <div class="metric-card">
             <span class="metric-label" data-i18n="mSteps">Iteraciones / Δmax</span>
             <strong id="metricSteps" class="metric-value">0</strong>
           </div>
         </div>
+        <p id="regimeWarning" class="regime-warning" role="status" hidden></p>
 
         <div class="canvases-grid">
           <div class="card canvas-card">

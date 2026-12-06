@@ -173,7 +173,7 @@ export class LDGSimulator2D {
         const q1c = this.q1[idx];
         const q2c = this.q2[idx];
         const trQ2 = 2.0 * (q1c * q1c + q2c * q2c);
-        this.sField[idx] = Math.sqrt(trQ2);
+        this.sField[idx] = Math.hypot(q1c, q2c); // S tal que trQ^2 = 2 S^2 (coherente con S_eq)
 
         const dq1dx = i === 0
           ? (this.q1[idx + 1] - q1c) * invH
@@ -204,4 +204,69 @@ export class LDGSimulator2D {
       }
     }
   }
+
+  /** Nodo interior de menor orden S (candidato a núcleo). */
+  minOrder() {
+    const n = this.n;
+    let best = Infinity;
+    let bi = 0;
+    let bj = 0;
+    for (let j = 1; j < n - 1; j++) {
+      for (let i = 1; i < n - 1; i++) {
+        const v = this.sField[j * n + i];
+        if (v < best) {
+          best = v;
+          bi = i;
+          bj = j;
+        }
+      }
+    }
+    return { value: best, i: bi, j: bj, idx: bj * n + bi, x: this.coord(bi), y: this.coord(bj) };
+  }
+
+  /**
+   * Núcleos de defecto detectados: mínimos locales de S por debajo de
+   * thresholdFrac * S_eq. Los mínimos a menos de 2 celdas se fusionan.
+   */
+  findCores(thresholdFrac = 0.5) {
+    const n = this.n;
+    const limit = thresholdFrac * this.sBulk;
+    const found = [];
+    for (let j = 1; j < n - 1; j++) {
+      for (let i = 1; i < n - 1; i++) {
+        const idx = j * n + i;
+        const v = this.sField[idx];
+        if (v >= limit) continue;
+        let isMin = true;
+        for (let dj = -1; dj <= 1 && isMin; dj++) {
+          for (let di = -1; di <= 1; di++) {
+            if ((di || dj) && this.sField[idx + dj * n + di] < v) {
+              isMin = false;
+              break;
+            }
+          }
+        }
+        if (isMin) found.push({ i, j, idx, value: v, x: this.coord(i), y: this.coord(j) });
+      }
+    }
+    found.sort((a, b) => a.value - b.value);
+    const cores = [];
+    for (const c of found) {
+      if (cores.every((k) => Math.hypot(k.i - c.i, k.j - c.j) > 2)) cores.push(c);
+    }
+    return cores;
+  }
+
+  /** Avisa de regímenes donde el modelo numérico deja de ser fiable. */
+  regime() {
+    if (this.xi / this.h < 1.2) return "resolution";
+    if (this.xi > 0.25 * (0.5 * this.length)) return "confinement";
+    return null;
+  }
+}
+
+/** Prefactor de la divergencia de Frank f = K q^2 / r^2 en unidades del modelo:
+ *  con Q = S(cos 2qθ, sin 2qθ), |∇Q_components|^2 = 4 q^2 S^2 / r^2. */
+export function frankPrefactor(L, sEq, q) {
+  return 4.0 * L * sEq * sEq * q * q;
 }

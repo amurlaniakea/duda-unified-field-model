@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
 import { I18N } from "./i18n.js";
-import { LDGSimulator2D } from "./ldg-engine.js";
+import { LDGSimulator2D, frankPrefactor } from "./ldg-engine.js";
 
 function colormapMagma(t) {
   const x = Math.max(0, Math.min(1, t));
@@ -247,7 +247,7 @@ function initApp() {
       pCtx.setLineDash([5, 4]);
       pCtx.lineWidth = Math.max(1.5, w / 280);
       pCtx.beginPath();
-      const pref = 2.0 * sim.L * sim.sBulk * sim.sBulk * sim.charge * sim.charge;
+      const pref = frankPrefactor(sim.L, sim.sBulk, sim.charge);
       for (let i = 0; i < n; i++) {
         const x = sim.coord(i);
         const r = Math.max(Math.abs(x), 0.22);
@@ -297,13 +297,23 @@ function initApp() {
   }
 
   function updateMetrics() {
-    const mid = Math.floor(sim.n / 2);
-    const coreIdx = mid * sim.n + mid;
+    const core = sim.minOrder();
+    const cores = sim.findCores();
+    const fmt = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);
+    const shown = cores.slice(0, 4).map((c) => `(${fmt(c.x)}, ${fmt(c.y)})`).join(" ");
     document.getElementById("metricXi").textContent = sim.xi.toFixed(3);
-    document.getElementById("metricSCore").textContent = sim.sField[coreIdx].toFixed(4);
+    document.getElementById("metricSCore").textContent = core.value.toFixed(4);
     document.getElementById("metricSBulk").textContent = sim.sBulk.toFixed(3);
-    document.getElementById("metricFelCore").textContent = sim.fel[coreIdx].toFixed(4);
+    document.getElementById("metricFelCore").textContent = sim.fel[core.idx].toFixed(4);
+    document.getElementById("metricCores").textContent = String(cores.length);
+    document.getElementById("metricCoresPos").textContent =
+      shown + (cores.length > 4 ? ` +${cores.length - 4}` : "");
     document.getElementById("metricSteps").textContent = `${sim.steps} / ${sim.maxDelta.toExponential(1)}`;
+    const warn = document.getElementById("regimeWarning");
+    const regime = sim.regime();
+    warn.hidden = regime === null;
+    warn.textContent = regime === "resolution" ? I18N[currentLang].warnResolution
+      : regime === "confinement" ? I18N[currentLang].warnConfinement : "";
   }
 
   function loop() {
