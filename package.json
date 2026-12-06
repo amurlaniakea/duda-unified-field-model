@@ -1,6 +1,6 @@
 {
   "name": "duda-unified-field-model",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Educational 2D Landau-de Gennes nematic tensor Q topological defect simulator",
   "type": "module",
   "scripts": {

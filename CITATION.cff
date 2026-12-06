@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "duda-unified-field-model: interactive 2D Landau-de Gennes defect-core simulator"
+type: software
+version: 0.2.0
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+    email: "amurlaniakea@gmail.com"
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/amurlaniakea/duda-unified-field-model"
+url: "https://amurlaniakea.github.io/duda-unified-field-model/"
+abstract: "Educational, dependency-free 2D simulator of topological defects in the traceless 2x2 Landau-de Gennes Q-tensor: shows how the scalar order S(r) melts over the coherence length xi = sqrt(L/|a|), keeping the elastic energy finite at the core, and that q = +-1 defects split into two +-1/2 cores."
+keywords:
+  - liquid crystals
+  - Landau-de Gennes
+  - nematic defects
+  - disclinations
+  - educational simulation
