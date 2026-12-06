@@ -30,3 +30,13 @@ test("cabecera SPDX y copyright en el código fuente", () => {
     assert.match(src, /Pedro Sordo Martínez/, f);
   }
 });
+
+test("el README enlaza la captura y esta existe; README trilingüe con bloque BibTeX", () => {
+  const readme = read("README.md");
+  assert.match(readme, /docs\/screenshot-es\.png/);
+  assert.ok(existsSync(new URL("../docs/screenshot-es.png", import.meta.url)));
+  for (const h of ["## Español (ES)", "## Français (FR)", "## English (EN)"]) assert.ok(readme.includes(h), h);
+  assert.match(readme, /@software\{sordo_duda_unified_field_model_2026/);
+  const pkg = JSON.parse(read("package.json"));
+  assert.ok(readme.includes(`version = {${pkg.version}}`), "versión del BibTeX = package.json");
+});
