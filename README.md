@@ -69,6 +69,16 @@ Use `CITATION.cff` (GitHub's "Cite this repository" button). Pedro Sordo Martín
 - S. Kralj, E. G. Virga & S. Žumer, Phys. Rev. E 60, 1858 (1999). DOI: https://doi.org/10.1103/PhysRevE.60.1858
 - J. M. Ball & A. Majumdar, Mol. Cryst. Liq. Cryst. 525, 1-11 (2010). DOI: https://doi.org/10.1080/15421401003795555
 
-Autor / Author: Pedro Sordo Martínez <amurlaniakea@gmail.com> — Licencia / License: AGPL-3.0-or-later
+## Licencia
 
-© 2026 Pedro Sordo Martínez
+[GNU AGPL-3.0-or-later](LICENSE). If you offer a modified version as a network service, you must provide its source code to users.
+
+## 📧 Contacto
+
+- **Autor**: Pedro Sordo Martínez
+- **e-mail**: amurlaniakea@gmail.com
+- **Hugging Face**: [MagoPredator](https://huggingface.co/MagoPredator)
+
+---
+
+*Tecnósfera al servicio de la Biósfera. · La Paz Es El Camino.*
