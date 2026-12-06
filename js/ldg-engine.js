@@ -96,32 +96,76 @@ export class LDGSimulator2D {
     }
   }
 
-  perturb(amp = 0.25) {
+  /**
+   * Giro local y suave del tensor Q (ángulo en el plano q1-q2; el director gira
+   * la mitad). Conserva |Q| = S y solo mueve la fase, el modo que relaja
+   * despacio: a diferencia del ruido blanco, que se amortigua en un frame.
+   */
+  twistAt(xNorm, yNorm, radiusCells = 6, angle = 0.3) {
     const n = this.n;
-    for (let j = 1; j < n - 1; j++) {
-      for (let i = 1; i < n - 1; i++) {
+    const cx = Math.round(Math.max(0, Math.min(1, xNorm)) * (n - 1));
+    const cy = Math.round((1.0 - Math.max(0, Math.min(1, yNorm))) * (n - 1));
+    this.twistCells(cx, cy, radiusCells, angle);
+    this.computeObservables();
+  }
+
+  twistCells(cx, cy, radiusCells, angle) {
+    const n = this.n;
+    const sigma = 0.5 * radiusCells;
+    for (let j = Math.max(1, Math.floor(cy - radiusCells)); j <= Math.min(n - 2, Math.ceil(cy + radiusCells)); j++) {
+      for (let i = Math.max(1, Math.floor(cx - radiusCells)); i <= Math.min(n - 2, Math.ceil(cx + radiusCells)); i++) {
+        const d2 = (i - cx) * (i - cx) + (j - cy) * (j - cy);
+        const a = angle * Math.exp(-d2 / (2.0 * sigma * sigma));
+        const c = Math.cos(a);
+        const sn = Math.sin(a);
         const idx = j * n + i;
-        this.q1[idx] += (Math.random() - 0.5) * 2.0 * amp;
-        this.q2[idx] += (Math.random() - 0.5) * 2.0 * amp;
+        const x = this.q1[idx];
+        const y = this.q2[idx];
+        this.q1[idx] = c * x - sn * y;
+        this.q2[idx] = sn * x + c * y;
       }
+    }
+  }
+
+  /** Ruido térmico de gran escala: varios giros gaussianos aleatorios. */
+  perturb(amp = 0.25, rng = Math.random) {
+    const n = this.n;
+    for (let k = 0; k < 8; k++) {
+      const cx = 1 + rng() * (n - 3);
+      const cy = 1 + rng() * (n - 3);
+      const radius = 4 + rng() * 6;
+      const sign = rng() < 0.5 ? -1 : 1;
+      this.twistCells(cx, cy, radius, sign * amp * 5.0 * (0.5 + rng()));
     }
     this.computeObservables();
   }
 
-  perturbAt(xNorm, yNorm, radiusCells = 5, amp = 0.45) {
-    const cx = Math.round(Math.max(0, Math.min(1, xNorm)) * (this.n - 1));
-    const cy = Math.round((1.0 - Math.max(0, Math.min(1, yNorm))) * (this.n - 1));
-    for (let j = Math.max(1, cy - radiusCells); j <= Math.min(this.n - 2, cy + radiusCells); j++) {
-      for (let i = Math.max(1, cx - radiusCells); i <= Math.min(this.n - 2, cx + radiusCells); i++) {
-        const d = Math.hypot(i - cx, j - cy);
-        if (d <= radiusCells) {
-          const w = Math.exp(-(d * d) / (0.5 * radiusCells * radiusCells));
-          const idx = j * this.n + i;
-          this.q1[idx] += (Math.random() - 0.5) * 2.0 * amp * w;
-          this.q2[idx] += (Math.random() - 0.5) * 2.0 * amp * w;
-        }
+  /** Arrastre sobre el mapa: giro local acumulativo (sign = +1 o -1). */
+  perturbAt(xNorm, yNorm, radiusCells = 6, amp = 0.45, sign = 1) {
+    this.twistAt(xNorm, yNorm, radiusCells, sign * amp * 0.6);
+  }
+
+  /**
+   * Reinicia con el núcleo desplazado a (x0, y0); el contorno sigue centrado.
+   * El defecto es atraído hacia el centro por el contorno fijo.
+   */
+  displaceCore(x0, y0) {
+    this.resetField();
+    const n = this.n;
+    const sEq = this.sBulk;
+    for (let j = 1; j < n - 1; j++) {
+      for (let i = 1; i < n - 1; i++) {
+        const x = this.coord(i) - x0;
+        const y = this.coord(j) - y0;
+        const r = Math.hypot(x, y);
+        const sInit = sEq * (r / (r + this.xi));
+        const phase = 2.0 * this.charge * Math.atan2(y, x);
+        const idx = j * n + i;
+        this.q1[idx] = sInit * Math.cos(phase);
+        this.q2[idx] = sInit * Math.sin(phase);
       }
     }
+    this.steps = 0;
     this.computeObservables();
   }
 

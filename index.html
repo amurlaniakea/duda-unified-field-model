@@ -97,6 +97,14 @@
         </div>
 
         <div class="control-group">
+          <div class="label-row">
+            <label for="paramSpeed" data-i18n="speedLabel">Velocidad de simulación</label>
+            <span id="valSpeed" class="mono-val">3</span>
+          </div>
+          <input type="range" id="paramSpeed" min="1" max="30" step="1" value="3" />
+        </div>
+
+        <div class="control-group">
           <label for="viewMode" data-i18n="viewModeLabel">Mapa visual 2D</label>
           <select id="viewMode">
             <option value="fel" selected data-i18n="optFel">Densidad Energía Elástica f_el(x,y)</option>
@@ -125,8 +133,12 @@
           Inyectar Ruido Térmico (Autorreparación)
         </button>
 
+        <button type="button" id="displaceBtn" class="secondary-btn full-width" data-i18n="displaceBtn">
+          Desplazar el núcleo
+        </button>
+
         <p class="hint-text" data-i18n="canvasHint">
-          💡 Haz clic o arrastra sobre el mapa 2D para perturbar el campo tensorial y observar su relajación topológica.
+          💡 Haz clic o arrastra sobre el mapa 2D para girar localmente el director y verlo relajar (los giros suaves duran; el ruido fino se disipa en un instante). Con q = ±1/2 el núcleo vuelve al centro porque el contorno está fijo.
         </p>
       </aside>
 

@@ -23,6 +23,9 @@ function initApp() {
   const sim = new LDGSimulator2D(81, 24.0);
   let currentLang = "es";
   let running = true;
+  let stepsPerFrame = 3;
+  let frameCores = [];
+  let dragSign = 1;
 
   const fieldCanvas = document.getElementById("fieldCanvas");
   const profileCanvas = document.getElementById("profileCanvas");
@@ -123,6 +126,12 @@ function initApp() {
     running = !running;
     updateDynamicTitles();
   });
+  const paramSpeed = document.getElementById("paramSpeed");
+  paramSpeed.addEventListener("input", () => {
+    stepsPerFrame = parseInt(paramSpeed.value, 10);
+    document.getElementById("valSpeed").textContent = String(stepsPerFrame);
+  });
+  document.getElementById("displaceBtn").addEventListener("click", () => sim.displaceCore(-4, 3));
   document.getElementById("resetBtn").addEventListener("click", () => sim.resetField());
   document.getElementById("perturbBtn").addEventListener("click", () => sim.perturb(0.28));
 
@@ -131,10 +140,11 @@ function initApp() {
     const rect = fieldCanvas.getBoundingClientRect();
     const xNorm = (e.clientX - rect.left) / rect.width;
     const yNorm = (e.clientY - rect.top) / rect.height;
-    sim.perturbAt(xNorm, yNorm, 5, 0.45);
+    sim.perturbAt(xNorm, yNorm, 6, 0.45, dragSign);
   }
   fieldCanvas.addEventListener("pointerdown", (e) => {
     dragging = true;
+    dragSign = Math.random() < 0.5 ? -1 : 1;
     handlePointer(e);
   });
   window.addEventListener("pointerup", () => {
@@ -204,6 +214,23 @@ function initApp() {
         }
       }
     }
+    drawCoreMarkers();
+  }
+
+  function drawCoreMarkers() {
+    const n = sim.n;
+    const cellW = fieldCanvas.width / n;
+    const cellH = fieldCanvas.height / n;
+    const rad = Math.max(7, fieldCanvas.width / 55);
+    fCtx.save();
+    fCtx.strokeStyle = "rgba(56, 189, 248, 0.95)";
+    fCtx.lineWidth = Math.max(1.6, fieldCanvas.width / 300);
+    for (const c of frameCores) {
+      fCtx.beginPath();
+      fCtx.arc((c.i + 0.5) * cellW, (n - 1 - c.j + 0.5) * cellH, rad, 0, 2 * Math.PI);
+      fCtx.stroke();
+    }
+    fCtx.restore();
   }
 
   function renderProfile() {
@@ -298,7 +325,7 @@ function initApp() {
 
   function updateMetrics() {
     const core = sim.minOrder();
-    const cores = sim.findCores();
+    const cores = frameCores;
     const fmt = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);
     const shown = cores.slice(0, 4).map((c) => `(${fmt(c.x)}, ${fmt(c.y)})`).join(" ");
     document.getElementById("metricXi").textContent = sim.xi.toFixed(3);
@@ -317,7 +344,8 @@ function initApp() {
   }
 
   function loop() {
-    if (running) sim.step(10);
+    if (running) sim.step(stepsPerFrame);
+    frameCores = sim.findCores();
     syncCanvasResolution();
     renderField();
     renderProfile();

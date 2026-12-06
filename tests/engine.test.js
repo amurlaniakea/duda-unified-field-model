@@ -112,3 +112,58 @@ test("regime() avisa de núcleo sin resolver y de confinamiento", () => {
   sim.L = 3;
   assert.equal(sim.regime(), "confinement");
 });
+
+// ---- Dinámica visible (ruido suave, giros locales, núcleo desplazado) ----
+
+function lcg(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function maxDev(sim, ref) {
+  let m = 0;
+  for (let k = 0; k < sim.q1.length; k++) m = Math.max(m, Math.abs(sim.q1[k] - ref[k]));
+  return m;
+}
+
+test("twistAt conserva |Q| = S y no toca el contorno", () => {
+  const sim = relax(0.5);
+  const before = Float64Array.from(sim.sField);
+  const bc = Float64Array.from(sim.q1);
+  sim.twistAt(0.7, 0.4, 6, 1.2);
+  for (let k = 0; k < before.length; k++) assert.ok(Math.abs(sim.sField[k] - before[k]) < 1e-12);
+  const n = sim.n;
+  for (let i = 0; i < n; i++) {
+    assert.equal(sim.q1[i], bc[i]);
+    assert.equal(sim.q1[(n - 1) * n + i], bc[(n - 1) * n + i]);
+  }
+});
+
+test("el ruido térmico persiste cientos de pasos (el ruido blanco moría en uno) y se cura", () => {
+  const sim = relax(0.5);
+  const ref = Float64Array.from(sim.q1);
+  sim.perturb(0.28, lcg(7));
+  assert.ok(maxDev(sim, ref) > 0.2);
+  sim.step(100);
+  assert.ok(maxDev(sim, ref) > 0.05, `dev tras 100 pasos = ${maxDev(sim, ref)}`);
+  for (let i = 0; i < 60; i++) sim.step(100);
+  assert.ok(maxDev(sim, ref) < 0.02, `dev tras 6000 pasos = ${maxDev(sim, ref)}`);
+  assert.equal(sim.findCores().length, 1);
+});
+
+test("displaceCore coloca el núcleo en (x0, y0) y el contorno lo atrae hacia el centro", () => {
+  const sim = new LDGSimulator2D(81, 24);
+  sim.charge = 0.5;
+  sim.displaceCore(-4, 3);
+  const c0 = sim.findCores();
+  assert.equal(c0.length, 1);
+  assert.ok(Math.hypot(c0[0].x + 4, c0[0].y - 3) < 0.6);
+  assert.ok(Math.abs(winding(sim, 30) - 1) < 0.01);
+  for (let i = 0; i < 80; i++) sim.step(100);
+  const c1 = sim.findCores();
+  assert.equal(c1.length, 1);
+  assert.ok(Math.hypot(c1[0].x, c1[0].y) < Math.hypot(c0[0].x, c0[0].y) - 1, "se acerca al centro");
+});

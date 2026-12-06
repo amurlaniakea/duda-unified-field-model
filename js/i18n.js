@@ -26,7 +26,7 @@ export const I18N = {
     resumeBtn: "Reanudar Relajación",
     resetBtn: "Reiniciar Campo",
     perturbBtn: "Inyectar Ruido Térmico (Autorreparación)",
-    canvasHint: "💡 Haz clic o arrastra sobre el mapa 2D para perturbar el campo tensorial y observar su relajación topológica.",
+    canvasHint: "💡 Haz clic o arrastra sobre el mapa 2D para girar localmente el director y verlo relajar (los giros suaves duran; el ruido fino se disipa en un instante). Con q = ±1/2 el núcleo vuelve al centro porque el contorno está fijo.",
     mCoherence: "Longitud de coherencia ξ",
     mSBulk: "Orden en el bulk S_eq",
     mSteps: "Iteraciones / Δmax",
@@ -44,7 +44,9 @@ export const I18N = {
     mCores: "Núcleos detectados",
     pedagogyNote: "Nota: con q = ±1 el núcleo único es inestable y se parte en dos defectos ±1/2 (la energía de Frank crece como q², así que dos medias cargas cuestan menos que una entera); la posición final depende del contorno fijo y de la malla. El modelo 2×2 de traza nula es planar: no incluye biaxialidad ni el escape hacia la tercera dimensión de los defectos reales en 3D.",
     warnResolution: "Aviso: ξ es menor que ~1,2 celdas de malla; el núcleo no está resuelto y las métricas no son fiables.",
-    warnConfinement: "Aviso: ξ es comparable al tamaño del dominio; el contorno fijo confina el defecto y falsea el perfil."
+    warnConfinement: "Aviso: ξ es comparable al tamaño del dominio; el contorno fijo confina el defecto y falsea el perfil.",
+    speedLabel: "Velocidad de simulación",
+    displaceBtn: "Desplazar el núcleo"
   },
   fr: {
     subtitle: "Laboratoire Pédagogique Interactif · Régularisation Tensorielle Q (2×2) des Défauts Topologiques de Landau-de Gennes",
@@ -71,7 +73,7 @@ export const I18N = {
     resumeBtn: "Reprendre la Relaxation",
     resetBtn: "Réinitialiser le Champ",
     perturbBtn: "Injecter du Bruit Thermique (Auto-réparation)",
-    canvasHint: "💡 Cliquez ou glissez sur la carte 2D pour perturber le champ tensoriel et observer sa relaxation topologique.",
+    canvasHint: "💡 Cliquez ou glissez sur la carte 2D pour tourner localement le directeur et le voir relaxer (les rotations douces durent ; le bruit fin se dissipe aussitôt). Avec q = ±1/2 le cœur revient au centre car le bord est fixe.",
     mCoherence: "Longueur de cohérence ξ",
     mSBulk: "Ordre bulk S_eq",
     mSteps: "Itérations / Δmax",
@@ -89,7 +91,9 @@ export const I18N = {
     mCores: "Cœurs détectés",
     pedagogyNote: "Note : avec q = ±1 le cœur unique est instable et se scinde en deux défauts ±1/2 (l'énergie de Frank croît comme q², deux demi-charges coûtent donc moins qu'une charge entière) ; la position finale dépend du bord fixe et de la grille. Le modèle 2×2 de trace nulle est plan : il n'inclut ni la biaxialité ni l'échappement vers la troisième dimension des défauts réels en 3D.",
     warnResolution: "Avertissement : ξ est inférieur à ~1,2 maille ; le cœur n'est pas résolu et les métriques ne sont pas fiables.",
-    warnConfinement: "Avertissement : ξ est comparable à la taille du domaine ; le bord fixe confine le défaut et fausse le profil."
+    warnConfinement: "Avertissement : ξ est comparable à la taille du domaine ; le bord fixe confine le défaut et fausse le profil.",
+    speedLabel: "Vitesse de simulation",
+    displaceBtn: "Déplacer le cœur"
   },
   en: {
     subtitle: "Interactive Educational Lab · Tensor Q (2×2) Regularization of Topological Defects in Landau-de Gennes Theory",
@@ -116,7 +120,7 @@ export const I18N = {
     resumeBtn: "Resume Relaxation",
     resetBtn: "Reset Field",
     perturbBtn: "Inject Thermal Noise (Self-Healing)",
-    canvasHint: "💡 Click or drag across the 2D map to perturb the tensor field and watch topological self-healing.",
+    canvasHint: "💡 Click or drag across the 2D map to locally rotate the director and watch it relax (smooth rotations last; fine noise dissipates at once). With q = ±1/2 the core returns to the centre because the boundary is fixed.",
     mCoherence: "Coherence length ξ",
     mSBulk: "Bulk order S_eq",
     mSteps: "Steps / Δmax",
@@ -134,6 +138,8 @@ export const I18N = {
     mCores: "Detected cores",
     pedagogyNote: "Note: for q = ±1 the single core is unstable and splits into two ±1/2 defects (Frank energy grows as q², so two half charges cost less than one full charge); the final positions depend on the fixed boundary and on the grid. The traceless 2×2 model is planar: it has no biaxiality and no escape into the third dimension that real 3D defects can use.",
     warnResolution: "Warning: ξ is below ~1.2 grid cells; the core is unresolved and the metrics are not reliable.",
-    warnConfinement: "Warning: ξ is comparable to the domain size; the fixed boundary confines the defect and distorts the profile."
+    warnConfinement: "Warning: ξ is comparable to the domain size; the fixed boundary confines the defect and distorts the profile.",
+    speedLabel: "Simulation speed",
+    displaceBtn: "Displace the core"
   }
 };
